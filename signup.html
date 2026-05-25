@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Started — NexusCRM</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#7B5EA7;--pl:#b39ddb;--pd:#5c3d8f;
+  --t:#00c896;--cr:#ff6b6b;--am:#ffd166;
+  --bg:#07070e;--bg2:#0f0f1a;--bg3:#171726;--bg4:#1f1f32;
+  --bd:rgba(255,255,255,0.07);--bd2:rgba(255,255,255,0.13);
+  --tx:#f2f2fa;--tx2:#8888aa;--tx3:#44445a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;}
+
+nav{height:62px;display:flex;align-items:center;padding:0 2.5rem;border-bottom:1px solid var(--bd);}
+.nav-logo{display:flex;align-items:center;gap:9px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:17px;letter-spacing:-.01em;text-decoration:none;color:var(--tx);}
+.logo-sq{width:28px;height:28px;background:var(--p);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.nav-back{margin-left:auto;color:var(--tx2);text-decoration:none;font-size:13.5px;transition:color .18s;}
+.nav-back:hover{color:var(--tx);}
+
+.wrap{max-width:920px;margin:0 auto;padding:56px 2rem;}
+.head{text-align:center;margin-bottom:44px;}
+.head .eyebrow{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--pl);font-weight:600;margin-bottom:10px;}
+.head h1{font-family:'Fraunces',serif;font-optical-sizing:auto;font-size:clamp(30px,4.5vw,44px);font-weight:600;line-height:1.18;letter-spacing:-.01em;padding-bottom:.06em;}
+.head p{color:var(--tx2);font-size:15px;margin-top:10px;}
+
+.grid{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start;}
+
+/* FORM CARD */
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:18px;padding:28px;}
+.card h2{font-family:'Fraunces',serif;font-optical-sizing:auto;font-size:21px;font-weight:600;margin-bottom:4px;}
+.card .sub{font-size:13px;color:var(--tx2);margin-bottom:22px;}
+.f-grp{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+.f-grp label{font-size:12px;color:var(--tx2);font-weight:500;}
+.f-grp label .req{color:var(--pl);}
+.inp{background:var(--bg3);border:1px solid var(--bd);border-radius:9px;padding:11px 13px;font-size:14px;color:var(--tx);font-family:'DM Sans',sans-serif;outline:none;transition:border .18s;width:100%;}
+.inp:focus{border-color:var(--p);}
+.inp::placeholder{color:var(--tx3);}
+select.inp{cursor:pointer;}
+select.inp option{background:var(--bg2);}
+.f-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:13px 20px;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all .18s;width:100%;}
+.btn-p{background:var(--p);color:#fff;}.btn-p:hover{background:var(--pd);}
+.fine{font-size:11.5px;color:var(--tx3);text-align:center;margin-top:14px;line-height:1.6;}
+.fine a{color:var(--pl);text-decoration:none;}
+
+/* ORDER SUMMARY */
+.summary{background:var(--bg2);border:1px solid var(--p);border-radius:18px;padding:24px;position:sticky;top:24px;}
+.summary .s-label{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--pl);font-weight:600;margin-bottom:16px;}
+.s-plan{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px;}
+.s-plan-name{font-family:'Fraunces',serif;font-optical-sizing:auto;font-size:26px;font-weight:600;}
+.s-plan-price{font-family:'Fraunces',serif;font-optical-sizing:auto;font-size:26px;font-weight:600;color:var(--pl);}
+.s-plan-price span{font-size:14px;font-family:'DM Sans',sans-serif;color:var(--tx2);font-weight:400;}
+.s-per{font-size:12px;color:var(--tx2);margin-bottom:20px;}
+.s-feats{list-style:none;display:flex;flex-direction:column;gap:9px;padding:18px 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);margin-bottom:18px;}
+.s-feats li{font-size:13px;color:var(--tx2);display:flex;align-items:center;gap:9px;}
+.s-feats li::before{content:'✓';color:var(--t);font-weight:800;flex-shrink:0;}
+.s-total-row{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--tx2);margin-bottom:8px;}
+.s-total-row.big{font-size:15px;color:var(--tx);font-weight:600;margin-top:12px;}
+.s-total-row.big .amt{font-family:'Fraunces',serif;font-size:22px;color:var(--pl);}
+.s-switch{font-size:12px;color:var(--tx3);text-align:center;margin-top:16px;}
+.s-switch a{color:var(--pl);text-decoration:none;cursor:pointer;}
+
+/* SUCCESS STATE */
+.success{display:none;text-align:center;padding:60px 20px;}
+.success.show{display:block;}
+.success .check{width:64px;height:64px;border-radius:50%;background:rgba(0,200,150,.15);border:1px solid rgba(0,200,150,.3);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 20px;color:var(--t);}
+.success h2{font-family:'Fraunces',serif;font-optical-sizing:auto;font-size:28px;font-weight:600;margin-bottom:10px;}
+.success p{color:var(--tx2);font-size:15px;max-width:420px;margin:0 auto 24px;line-height:1.7;}
+.success .btn{max-width:240px;margin:0 auto;}
+
+@media(max-width:720px){.grid{grid-template-columns:1fr;}.summary{position:static;order:-1;}.f-two{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html"><div class="logo-sq">✦</div>NexusCRM</a>
+  <a class="nav-back" href="index.html">← Back to site</a>
+</nav>
+
+<div class="wrap">
+  <!-- FORM VIEW -->
+  <div id="form-view">
+    <div class="head">
+      <div class="eyebrow">✦ Start your 14-day free trial</div>
+      <h1>Create your NexusCRM account</h1>
+      <p>No credit card required to start. Cancel anytime.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Your details</h2>
+        <div class="sub">Tell us a bit about you and your team.</div>
+
+        <div class="f-grp">
+          <label>Full name <span class="req">*</span></label>
+          <input class="inp" id="name" type="text" placeholder="Alex Johnson" required>
+        </div>
+        <div class="f-grp">
+          <label>Work email <span class="req">*</span></label>
+          <input class="inp" id="email" type="email" placeholder="alex@company.com" required>
+        </div>
+        <div class="f-two">
+          <div class="f-grp">
+            <label>Company</label>
+            <input class="inp" id="company" type="text" placeholder="Acme Inc">
+          </div>
+          <div class="f-grp">
+            <label>Team size</label>
+            <select class="inp" id="team">
+              <option>Just me</option>
+              <option>2–5</option>
+              <option>6–25</option>
+              <option>26–100</option>
+              <option>100+</option>
+            </select>
+          </div>
+        </div>
+        <div class="f-grp">
+          <label>Plan</label>
+          <select class="inp" id="plan-select" onchange="syncPlan()">
+            <option value="Starter|49">Starter — $49/user/mo</option>
+            <option value="Pro|89">Pro — $89/user/mo</option>
+          </select>
+        </div>
+
+        <button class="btn btn-p" onclick="submitForm()">Start free trial →</button>
+        <div class="fine">By continuing you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.<br>Your 14-day trial starts today — we'll remind you before it ends.</div>
+      </div>
+
+      <div class="summary">
+        <div class="s-label">Order summary</div>
+        <div class="s-plan">
+          <span class="s-plan-name" id="sum-name">Pro</span>
+          <span class="s-plan-price">$<span id="sum-price">89</span><span>/mo</span></span>
+        </div>
+        <div class="s-per">per user · billed annually</div>
+        <ul class="s-feats" id="sum-feats"></ul>
+        <div class="s-total-row"><span>Free trial</span><span>14 days</span></div>
+        <div class="s-total-row"><span>Due today</span><span style="color:var(--t);">$0.00</span></div>
+        <div class="s-total-row big"><span>Then</span><span class="amt">$<span id="sum-then">89</span>/mo</span></div>
+        <div class="s-switch">Need something bigger? <a href="index.html#pricing">See Enterprise →</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS VIEW -->
+  <div class="success" id="success-view">
+    <div class="check">✓</div>
+    <h2>You're on the list!</h2>
+    <p id="success-msg">Thanks for signing up. We've reserved your spot on the <strong>Pro</strong> plan and sent a confirmation to your email. We'll be in touch shortly to get you set up.</p>
+    <a class="btn btn-p" href="index.html">Back to homepage</a>
+  </div>
+</div>
+
+<script>
+const PLAN_FEATURES = {
+  'Starter': ['AI lead scoring','AI email compose','Pipeline forecasting','Up to 5 users','5,000 contacts'],
+  'Pro': ['Everything in Starter','Pre-meeting briefs','Call transcription','Churn detection','Natural language search','Unlimited contacts']
+};
+
+// Read plan from URL (?plan=Pro&price=89)
+function getParams(){
+  const p=new URLSearchParams(window.location.search);
+  return { plan: p.get('plan')||'Pro', price: p.get('price')||'89' };
+}
+
+function renderPlan(plan, price){
+  document.getElementById('sum-name').textContent=plan;
+  document.getElementById('sum-price').textContent=price;
+  document.getElementById('sum-then').textContent=price;
+  const feats=PLAN_FEATURES[plan]||PLAN_FEATURES['Pro'];
+  document.getElementById('sum-feats').innerHTML=feats.map(f=>`<li>${f}</li>`).join('');
+  // sync the dropdown
+  const sel=document.getElementById('plan-select');
+  sel.value=`${plan}|${price}`;
+}
+
+function syncPlan(){
+  const [plan,price]=document.getElementById('plan-select').value.split('|');
+  renderPlan(plan,price);
+}
+
+// ─────────────────────────────────────────────────────────────
+//  SET THIS to start receiving real signups in your email.
+//  1. Go to https://formspree.io → sign up (free) → "New Form"
+//  2. Copy the form ID it gives you (looks like "xyzabcd" or "mwkdgqno")
+//  3. Paste it between the quotes below.
+//  Until you set it, the page still works as a demo (shows success
+//  but doesn't send anywhere). Once set, submissions hit your inbox.
+// ─────────────────────────────────────────────────────────────
+const FORMSPREE_ID = ""; // e.g. "mwkdgqno"
+
+async function submitForm(){
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const company=document.getElementById('company').value.trim();
+  const team=document.getElementById('team').value;
+  if(!name||!email){
+    alert('Please enter your name and email to continue.');
+    return;
+  }
+  if(!/^[^@]+@[^@]+\.[^@]+$/.test(email)){
+    alert('Please enter a valid email address.');
+    return;
+  }
+  const [plan]=document.getElementById('plan-select').value.split('|');
+  const btn=document.querySelector('#form-view .btn-p');
+
+  // If a Formspree ID is set, send the real submission
+  if(FORMSPREE_ID){
+    btn.disabled=true;
+    btn.textContent='Submitting…';
+    try{
+      const res=await fetch(`https://formspree.io/f/${FORMSPREE_ID}`,{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({name,email,company,team,plan,
+          _subject:`New NexusCRM signup: ${name} (${plan} plan)`})
+      });
+      if(!res.ok)throw new Error('submit failed');
+    }catch(err){
+      btn.disabled=false;
+      btn.textContent='Start free trial →';
+      alert('Something went wrong submitting. Please try again, or email us directly.');
+      return;
+    }
+  }
+
+  // Show success screen (runs for both real + demo modes)
+  showSuccess(name,email,plan);
+}
+
+function showSuccess(name,email,plan){
+  document.getElementById('form-view').style.display='none';
+  const sv=document.getElementById('success-view');
+  document.getElementById('success-msg').innerHTML=`Thanks, ${name.split(' ')[0]}! We've reserved your spot on the <strong>${plan}</strong> plan and sent a confirmation to <strong>${email}</strong>. We'll be in touch shortly to get you set up.`;
+  sv.classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// init
+const {plan,price}=getParams();
+renderPlan(plan,price);
+</script>
+</body>
+</html>
